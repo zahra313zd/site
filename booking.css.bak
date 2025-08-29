@@ -1,0 +1,242 @@
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn&display=swap');
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Vazirmatn', sans-serif;
+  background-color: #f3f5f7;
+  direction: rtl;
+}
+
+.booking-container {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.booking-panel {
+  display: flex;
+  gap: 20px;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.05);
+  overflow: hidden;
+}
+
+.left-side {
+  flex: 2;
+  padding: 30px;
+}
+
+.right-side {
+  flex: 1;
+  background-color: #f9fafb;
+  padding: 30px 20px;
+  border-right: 1px solid #eee;
+  text-align: center;
+}
+
+h2 {
+  margin-bottom: 30px;
+  font-size: 24px;
+  color: #333;
+}
+
+.section {
+  margin-bottom: 30px;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: #444;
+}
+
+.toggle-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.toggle-btn {
+  padding: 10px 20px;
+  border: 1px solid #ccc;
+  background-color: #fff;
+  color: #333;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.toggle-btn.active {
+  background-color: #10bba2;
+  color: #fff;
+  border-color: #10bba2;
+}
+
+.date-picker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.date-picker button {
+  background: none;
+  border: none;
+  font-size: 22px;
+  color: #10bba2;
+  cursor: pointer;
+}
+
+.dates {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+}
+
+.date-item {
+  padding: 10px 15px;
+  background-color: #f1f1f1;
+  border-radius: 10px;
+  text-align: center;
+  min-width: 80px;
+  cursor: pointer;
+  transition: 0.2s;
+  flex-shrink: 0;
+}
+
+.date-item:hover,
+.date-item.active {
+  background-color: #10bba2;
+  color: white;
+}
+
+.time-slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.time-slot {
+  padding: 10px 15px;
+  background-color: #fff;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.time-slot:hover,
+.time-slot.selected {
+  background-color: #10bba2;
+  color: #fff;
+  border-color: #10bba2;
+}
+
+.submit-area {
+  text-align: center;
+}
+
+#submit-btn {
+  background-color: #10bba2;
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  font-size: 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+#submit-btn:hover {
+  background-color: #0ca18b;
+}
+
+.doctor-info img {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 10px;
+}
+
+.doctor-info h3 {
+  margin: 10px 0 5px;
+  font-size: 18px;
+  color: #222;
+}
+
+.doctor-info p {
+  margin: 0;
+  color: #666;
+  font-size: 14px;
+}
+
+.address-box,
+.comments {
+  text-align: right;
+  margin-top: 30px;
+}
+
+.address-box h4,
+.comments h4 {
+  margin-bottom: 8px;
+  color: #333;
+  font-size: 16px;
+}
+
+.address-box p {
+  color: #555;
+  font-size: 14px;
+}
+
+.comments button {
+  background-color: #eaeaea;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.comments button:hover {
+  background-color: #dadada;
+}
+
+.time-slot.booked {
+  background-color: #ddd;
+  color: #999;
+  border-color: #ccc;
+  pointer-events: none; /* کلیک‌خور نباشه */
+  cursor: not-allowed;
+}
+
+.time-slot.booked {
+  background-color: #ccc !important;
+  color: #666 !important;
+  cursor: not-allowed !important;
+}
+
+.date-btn, .time-btn {
+  margin: 5px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  cursor: pointer;
+  background-color: white;
+  transition: background-color 0.3s;
+}
+
+.date-btn.selected, .time-btn.selected {
+  background-color: #10bba2;
+  color: white;
+  border-color: #10bba2;
+}
+
+.time-btn.booked {
+  background-color: #ccc;
+  color: #666;
+  cursor: not-allowed;
+}
+

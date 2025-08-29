@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>اطلاعات بیمار</title>
+  <style>
+    body {
+      font-family: 'Vazirmatn', sans-serif;
+      background-color: #f2f2f2;
+      padding: 40px;
+      direction: rtl;
+    }
+    .form-container {
+      max-width: 400px;
+      margin: auto;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    button {
+      width: 100%;
+      background-color: #10bba2;
+      color: white;
+      border: none;
+      padding: 12px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #0ca18b;
+    }
+  </style>
+</head>
+<body>
+
+<div class="form-container">
+  <h2>ثبت اطلاعات نهایی</h2>
+  <form id="patient-form">
+    <label for="user-name">نام و نام خانوادگی:</label>
+    <input type="text" id="user-name" required>
+
+    <label for="user-phone">شماره تماس:</label>
+    <input type="tel" id="user-phone" required>
+
+    <button type="submit">ثبت نهایی نوبت</button>
+  </form>
+</div>
+
+<script>
+  document.getElementById('patient-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const user_name = document.getElementById('user-name').value.trim();
+    const user_phone = document.getElementById('user-phone').value.trim();
+
+    // دریافت اطلاعات از localStorage
+    const visit_type = localStorage.getItem('visit_type');
+    const service_type = localStorage.getItem('service_type');
+    const selected_date = localStorage.getItem('selected_date');
+    const selected_time = localStorage.getItem('selected_time');
+
+    if (!visit_type || !service_type || !selected_date || !selected_time) {
+      alert('اطلاعات انتخاب نوبت ناقص است. لطفاً از ابتدا شروع کنید.');
+      return;
+    }
+
+    fetch('book.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        visit_type,
+        service_type,
+        selected_date,
+        selected_time,
+        user_name,
+        user_phone
+      })
+    })
+    .then(res => res.json())
+    .then(data => {
+      if (data.status === 'success') {
+        alert('نوبت شما با موفقیت ثبت شد.');
+        localStorage.clear();
+        window.location.href = 'index.html';
+      } else {
+        alert('خطا: ' + data.message);
+      }
+    })
+    .catch(() => {
+      alert('خطا در ارتباط با سرور.');
+    });
+  });
+</script>
+
+</body>
+</html>

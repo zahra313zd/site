@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>نوبت‌دهی دکتر</title>
+  <link rel="stylesheet" href="booking.css" />
+</head>
+<body>
+
+<div class="booking-container">
+  <div class="booking-panel">
+
+    <div class="left-side">
+      <h2>نوبت‌دهی سریع</h2>
+
+      <!-- نوع ویزیت -->
+      <div class="section">
+        <label>نوع ویزیت:</label>
+        <div class="toggle-group" id="visit-type">
+          <button class="toggle-btn active">مراجعه حضوری</button>
+          <button class="toggle-btn">مشاوره آنلاین (غیرحضوری)</button>
+        </div>
+      </div>
+
+      <!-- نوع خدمت -->
+      <div class="section">
+        <label>نوع خدمت:</label>
+        <div class="toggle-group" id="service-type">
+          <button class="toggle-btn">آزاد</button>
+          <button class="toggle-btn">بیمه</button>
+          <button class="toggle-btn">نیروهای مسلح</button>
+          <button class="toggle-btn">اتباع</button>
+        </div>
+      </div>
+
+      <!-- انتخاب تاریخ -->
+      <div class="section">
+        <label>تاریخ مورد نظر:</label>
+        <div class="date-picker">
+          <button id="prev-date">‹</button>
+          <div class="dates" id="dates-container">
+            <!-- تاریخ‌ها توسط JS پر می‌شوند -->
+          </div>
+          <button id="next-date">›</button>
+        </div>
+      </div>
+
+      <!-- انتخاب ساعت -->
+      <div class="section">
+        <label>ساعت:</label>
+        <div class="time-slots" id="time-slots">
+          <!-- ساعت‌ها توسط JS پر می‌شوند -->
+        </div>
+      </div>
+
+
+      <!-- دکمه نهایی -->
+      <div class="submit-area">
+        <button id="submit-btn">دریافت نوبت</button>
+      </div>
+    </div>
+
+    <!-- سمت راست -->
+    <div class="right-side">
+      <div class="doctor-info">
+        <img src="images/img2.jpg" alt="doctor" />
+        <h3>دکتر سید مجید میرصدرایی</h3>
+        <p>فوق تخصص بیماری‌های ریه</p>
+      </div>
+
+      <div class="address-box">
+        <h4>آدرس</h4>
+        <p>مشهد، کوثر شمالی بین کوثر ۶ و ۴، پلاک ۱۸</p>
+      </div>
+
+      <div class="comments">
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="booking.js"></script>
+</body>
+</html>

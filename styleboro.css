@@ -1,0 +1,78 @@
+
+body {
+    font-family: 'Vazirmatn', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #dff9f7;
+    color: #333;
+    direction: rtl; /* راست به چپ */
+}
+
+.container {
+    width: 80%;
+    margin: 0 auto;
+}
+
+header {
+    background-color: #14b8b8;;
+    color: #fff;
+    padding: 40px 0;
+    text-align: center;
+}
+
+header h1 {
+    display: ruby-text-container;
+
+
+	padding: 0 511px;
+}
+
+.content {
+    padding: 40px 0;
+}
+
+.content h2 {
+    margin-bottom: 20px;
+}
+
+.content p {
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.content ul {
+    list-style: none;
+    padding: 0;
+}
+
+.content ul li {
+    margin-bottom: 10px;
+    padding-right: 20px;
+    position: relative;
+}
+
+.content ul li:before {
+    content: "✓";
+    position: absolute;
+    right: 0;
+}
+
+.image-container {
+    text-align: center;
+    margin-bottom: 30px;
+    border-radius: 20px;
+}
+
+.image-container img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+footer {
+    background-color: #14b8b8;
+    color: #fff;
+    padding: 20px 0;
+    text-align: center;
+}

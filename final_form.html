@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>ثبت نهایی نوبت</title>
+  <style>
+    body {
+      font-family: 'Vazirmatn', sans-serif;
+      background-color: #f3f5f7;
+      padding: 40px;
+      direction: rtl;
+    }
+    .form-container {
+      max-width: 400px;
+      margin: auto;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    }
+    label {
+      display: block;
+      margin-top: 20px;
+      font-weight: 600;
+    }
+    input[type="text"], input[type="tel"] {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    input[readonly] {
+      background-color: #eee;
+    }
+    button {
+      margin-top: 30px;
+      width: 100%;
+      background-color: #10bba2;
+      border: none;
+      padding: 12px;
+      color: white;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    button:hover {
+      background-color: #0ca18b;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="form-container">
+    <h2>ثبت نهایی نوبت</h2>
+    <form id="finalForm" method="POST" action="save_appointment.php">
+      <label>نوع ویزیت</label>
+      <input type="text" name="visit_type" id="visit_type" readonly />
+
+      <label>نوع خدمت</label>
+      <input type="text" name="service_type" id="service_type" readonly />
+
+      <label>تاریخ</label>
+      <input type="text" name="selected_date" id="selected_date" readonly />
+
+      <label>ساعت</label>
+      <input type="text" name="selected_time" id="selected_time" readonly />
+
+      <label>نام کامل</label>
+      <input type="text" name="user_name" id="user_name" placeholder="نام کامل خود را وارد کنید" required />
+
+      <label>شماره تلفن</label>
+      <input type="tel" name="user_phone" id="user_phone" placeholder="شماره تلفن خود را وارد کنید" required pattern="^09\d{9}$" title="شماره باید با 09 شروع شده و 11 رقم باشد" />
+
+      <button type="submit">ثبت نهایی</button>
+    </form>
+  </div>
+
+  <script>
+    // پر کردن فرم با داده‌های query string
+    const params = new URLSearchParams(window.location.search);
+    document.getElementById('visit_type').value = params.get('visit_type') || '';
+    document.getElementById('service_type').value = params.get('service_type') || '';
+    document.getElementById('selected_date').value = params.get('selected_date') || '';
+    document.getElementById('selected_time').value = params.get('selected_time') || '';
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,43 @@
+<?php
+header('Content-Type: application/json');
+require 'db.php';
+
+// گرفتن داده‌ها از فرم (POST)
+$visit_type = $_POST['visit_type'] ?? '';
+$service_type = $_POST['service_type'] ?? '';
+$selected_date = $_POST['selected_date'] ?? '';
+$selected_time = $_POST['selected_time'] ?? '';
+$user_name = trim($_POST['user_name'] ?? '');
+$user_phone = trim($_POST['user_phone'] ?? '');
+
+// اعتبارسنجی ساده
+if (!$visit_type || !$service_type || !$selected_date || !$selected_time || !$user_name || !$user_phone) {
+    echo json_encode(['status' => 'error', 'message' => 'لطفا همه فیلدها را تکمیل کنید.']);
+    exit;
+}
+
+// بررسی الگوی شماره تلفن (مثلا 09XXXXXXXXX)
+if (!preg_match('/^09\d{9}$/', $user_phone)) {
+    echo json_encode(['status' => 'error', 'message' => 'شماره تلفن نامعتبر است.']);
+    exit;
+}
+
+// چک کردن اینکه نوبت قبلا گرفته نشده باشه
+$stmt = $pdo->prepare("SELECT COUNT(*) FROM appointments WHERE selected_date = ? AND selected_time = ?");
+$stmt->execute([$selected_date, $selected_time]);
+$count = $stmt->fetchColumn();
+
+if ($count > 0) {
+    echo json_encode(['status' => 'error', 'message' => 'این نوبت قبلا رزرو شده است.']);
+    exit;
+}
+
+// ذخیره نوبت جدید
+$stmt = $pdo->prepare("INSERT INTO appointments (visit_type, service_type, selected_date, selected_time, user_name, user_phone) VALUES (?, ?, ?, ?, ?, ?)");
+$result = $stmt->execute([$visit_type, $service_type, $selected_date, $selected_time, $user_name, $user_phone]);
+
+if ($result) {
+    echo json_encode(['status' => 'success', 'message' => 'نوبت با موفقیت ثبت شد.']);
+} else {
+    echo json_encode(['status' => 'error', 'message' => 'خطا در ذخیره نوبت.']);
+}
